@@ -1,289 +1,207 @@
-import csv
-from collections import Counter
-from html import escape
 from pathlib import Path
-from statistics import median, quantiles
+
+import matplotlib as mpl
+import numpy as np
+import pandas as pd
+from matplotlib.figure import Figure
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 CHARTS = HERE / "charts"
+INTEREST = ["Да", "Скорее да", "Скорее нет", "Нет"]
+BLUE, TEAL, ORANGE = "#24569a", "#18786e", "#a94e16"
 
-INK = "#162842"
-MUTED = "#475b73"
-GRID = "#dce5ef"
-BLUE = "#245dcc"
-TEAL = "#087d75"
-ORANGE = "#a34a15"
-INTEREST = ("Да", "Скорее да", "Скорее нет", "Нет")
-
-
-def read_csv(name):
-    with (DATA / name).open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream))
-    if not rows or any(None in row or not all(row.values()) for row in rows):
-        raise ValueError(f"Пустые значения или неверное число полей в {name}")
-    return rows
+mpl.rcParams.update({
+    "font.size": 11,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.axisbelow": True,
+    "svg.fonttype": "none",
+    "svg.hashsalt": "smart-home-analysis",
+})
 
 
 def number(value):
     return f"{value:g}".replace(".", ",")
 
 
-def percent(part, total):
-    return f"{100 * part / total:.1f}".replace(".", ",") + "%"
+def percent(value):
+    return f"{value:.1f}".replace(".", ",") + "%"
 
 
-class Chart:
-    def __init__(self, title, subtitle, height):
-        self.height = height
-        self.elements = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="920" height="{height}" '
-            f'viewBox="0 0 920 {height}" role="img">',
-            f"<title>{escape(title)}</title><desc>{escape(subtitle)}</desc>",
-            '<g font-family="DejaVu Sans, Arial, sans-serif">',
-        ]
-        self.rect(0, 0, 920, height, "#ffffff")
-        self.rect(28, 29, 5, 25, BLUE)
-        self.label(44, 49, title, size=26, bold=True)
-        self.label(44, 76, subtitle, fill=MUTED)
-
-    def label(self, x, y, content, *, size=15, fill=INK, anchor="start", bold=False):
-        weight = 700 if bold else 400
-        self.elements.append(
-            f'<text x="{x:g}" y="{y:g}" fill="{fill}" font-size="{size}" '
-            f'text-anchor="{anchor}" font-weight="{weight}">{escape(str(content))}</text>'
-        )
-
-    def rect(self, x, y, width, height, fill):
-        self.elements.append(
-            f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" fill="{fill}"/>'
-        )
-
-    def line(self, x1, y1, x2, y2, fill=GRID, width=1, dashed=False):
-        dash = ' stroke-dasharray="7 5"' if dashed else ""
-        self.elements.append(
-            f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
-            f'stroke="{fill}" stroke-width="{width}"{dash}/>'
-        )
-
-    def dot(self, x, y, color, hollow=False, radius=6):
-        fill = "#ffffff" if hollow else color
-        self.elements.append(
-            f'<circle cx="{x:g}" cy="{y:g}" r="{radius}" fill="{fill}" '
-            f'stroke="{color}" stroke-width="2"/>'
-        )
-
-    def x_axis(self, scale, ticks, top, bottom, unit):
-        ticks = list(ticks)
-        for tick in ticks:
-            x = scale(tick)
-            self.line(x, top, x, bottom)
-            self.label(x, bottom + 22, tick, anchor="middle", fill=MUTED, size=13)
-        self.line(scale(ticks[0]), bottom, scale(ticks[-1]), bottom, MUTED)
-        self.label(scale(ticks[-1]), bottom + 43, unit, anchor="end", fill=MUTED, size=13)
-
-    def save(self, name, footnote):
-        self.line(28, self.height - 43, 892, self.height - 43)
-        self.label(30, self.height - 20, footnote, fill=MUTED, size=13)
-        (CHARTS / f"{name}.svg").write_text(
-            "\n".join([*self.elements, "</g>", "</svg>", ""]), encoding="utf-8"
-        )
+def read_table(filename):
+    table = pd.read_csv(DATA / filename, encoding="utf-8-sig")
+    if table.empty or table.isna().any().any():
+        raise ValueError(f"В таблице {filename} отсутствуют данные")
+    return table
 
 
-def market_value(rows, indicator, year, unit):
-    row, = [r for r in rows if (r["indicator"], r["year"], r["unit"])
-            == (indicator, str(year), unit)]
-    return tuple(float(part) for part in row["value"].split("–"))
+def chart(title, subtitle, height=3.8):
+    fig = Figure(figsize=(9, height), layout="constrained")
+    fig.suptitle(title, fontweight="bold", fontsize=17)
+    ax = fig.subplots()
+    ax.set_title(subtitle, fontsize=11, color="#475b73", pad=12)
+    return fig, ax
 
 
-def adoption_chart(market):
-    russian = "Доля домохозяйств РФ с технологиями «умного дома»"
-    world = "Доля домохозяйств в мире с технологиями «умного дома»"
-    items = [
-        ("Россия, 2019 · факт", market_value(market, russian, 2019, "%"), BLUE),
-        ("Россия, 2024 · оценка", market_value(market, russian, 2024, "%"), BLUE),
-        ("Мир, 2024 · оценка", market_value(market, world, 2024, "%"), TEAL),
-        ("Россия, 2025 · прогноз", market_value(market, russian, 2025, "%"), ORANGE),
+def save(fig, name):
+    fig.savefig(CHARTS / f"{name}.svg", metadata={"Date": None})
+
+
+def market_value(market, indicator, year, unit):
+    selected = market.loc[
+        (market["indicator"] == indicator) & (market["year"] == year) & (market["unit"] == unit),
+        "value",
     ]
-    chart = Chart("Распространённость технологий «умного дома»",
-                  "Опубликованные показатели и исторический прогноз", 363)
-
-    def x(value):
-        return 280 + value * 16
-
-    chart.x_axis(x, range(0, 36, 5), 106, 249, "Доля домохозяйств, %")
-    for i, (label, values, color) in enumerate(items):
-        y = 123 + i * 34
-        chart.label(44, y + 5, label)
-        if len(values) == 2:
-            low, high = (x(value) for value in values)
-            chart.line(low, y, high, y, color, 5)
-            for endpoint in (low, high):
-                chart.line(endpoint, y - 6, endpoint, y + 6, color, 2)
-        else:
-            chart.dot(x(values[0]), y, color, hollow=color == ORANGE)
-        chart.label(x(values[-1]) + 14, y + 5, "–".join(map(number, values)) + "%", bold=True)
-    chart.save("01_adoption", "Источники · BFM.ru (Statista), «Коммерсантъ Guide», Statista. Диапазон перенесён из источника.")
+    return [float(part) for part in selected.item().split("–")]
 
 
-def sales_chart(market):
-    indicator = "Объём продаж устройств «умного дома» в России"
-    first, = market_value(market, indicator, 2022, "млрд долл.")
-    last, = market_value(market, indicator, 2025, "млрд долл.")
-    chart = Chart("Продажи устройств умного дома в России",
-                  "Оценка и прогноз из одной публикации НТЦ ГРЦ", 377)
+def market_charts(market):
+    russia = "Доля домохозяйств РФ с технологиями «умного дома»"
+    world = "Доля домохозяйств в мире с технологиями «умного дома»"
+    estimates = [
+        ("Россия, 2019 · факт", russia, 2019, BLUE),
+        ("Россия, 2024 · оценка", russia, 2024, BLUE),
+        ("Мир, 2024 · оценка", world, 2024, TEAL),
+        ("Россия, 2025 · прогноз", russia, 2025, ORANGE),
+    ]
+    fig, ax = chart("Распространённость умного дома", "Доля домохозяйств по данным публикаций")
+    for pos, (label, indicator, year, color) in enumerate(estimates):
+        values = market_value(market, indicator, year, "%")
+        ax.plot(values, [pos] * len(values), color=color, marker="o", linewidth=3)
+        ax.annotate("–".join(map(number, values)) + "%", (values[-1], pos),
+                    xytext=(8, 0), textcoords="offset points", va="center")
+    ax.set_yticks(range(len(estimates)), [row[0] for row in estimates])
+    ax.set_ylim(len(estimates) - 0.5, -0.5)
+    ax.set_xlim(0, ax.get_xlim()[1] * 1.18)
+    ax.set_xlabel("Доля домохозяйств, %")
+    ax.grid(axis="x", alpha=0.25)
+    save(fig, "01_adoption")
 
-    def y(value):
-        return 286 - value * 49
-
-    for tick in range(4):
-        chart.line(135, y(tick), 790, y(tick))
-        chart.label(121, y(tick) + 5, tick, anchor="end", fill=MUTED, size=13)
-    chart.label(135, 116, "Млрд долл. США", fill=MUTED, size=13)
-    chart.line(270, y(first), 650, y(last), ORANGE, 3, dashed=True)
-    for x, value, label, color, forecast in (
-        (270, first, "2022 · оценка", BLUE, False),
-        (650, last, "2025 · прогноз", ORANGE, True),
-    ):
-        chart.dot(x, y(value), color, hollow=forecast)
-        chart.label(x, y(value) - 14, number(value), anchor="middle", bold=True)
-        chart.label(x, 310, label, anchor="middle")
-    chart.save("02_sales", "Источник · НТЦ ГРЦ в публикации Rozetked. Пунктир показывает прогноз, промежуточных данных нет.")
-
-
-def heatmap(rows):
-    counts = Counter((r["interested_in_installation"], r["ready_to_leave_online_request"]) for r in rows)
-    chart = Chart("Интерес к установке и готовность оставить заявку",
-                  f"Синтетический опрос · n = {len(rows)} · число анкет и доля внутри строки", 470)
-    for i, answer in enumerate(("Да", "Нет")):
-        chart.label(425 + 283 * i, 140, f"Готовность к заявке · {answer.lower()}", anchor="middle", bold=True)
-    chart.label(44, 140, "Интерес к установке", bold=True)
-    for i, interest in enumerate(INTEREST):
-        y = 158 + i * 60
-        total = sum(counts[interest, answer] for answer in ("Да", "Нет"))
-        chart.label(44, y + 25, interest, bold=True)
-        chart.label(44, y + 44, f"n = {total}", fill=MUTED, size=13)
-        for j, answer in enumerate(("Да", "Нет")):
-            count = counts[interest, answer]
-            ratio = count / total if total else 0
-            fill = "#dce8f9"
-            if ratio >= 0.65:
-                fill = "#1d4d9e"
-            elif ratio >= 0.35:
-                fill = "#a9c6f0"
-            center = 425 + j * 283
-            chart.rect(center - 132, y, 264, 51, fill)
-            value = f"{count} · {percent(count, total)}" if total else "—"
-            chart.label(center, y + 32, value, anchor="middle",
-                        fill="#ffffff" if ratio >= 0.65 else INK, bold=True)
-    chart.save("03_interest_request", "Чем темнее ячейка, тем выше доля ответа в данной группе интереса.")
+    sales = "Объём продаж устройств «умного дома» в России"
+    values = [market_value(market, sales, year, "млрд долл.")[0] for year in (2022, 2025)]
+    fig, ax = chart("Продажи устройств умного дома в России", "Оценка и прогноз НТЦ ГРЦ")
+    bars = ax.bar(["2022 · оценка", "2025 · прогноз"], values, width=0.48, color=[BLUE, ORANGE])
+    bars[1].set_hatch("//")
+    bars[1].set_edgecolor("#783608")
+    ax.bar_label(bars, labels=[number(value) for value in values], padding=4)
+    ax.set_ylabel("Млрд долл. США")
+    ax.set_ylim(0, max(values) * 1.18)
+    ax.grid(axis="y", alpha=0.25)
+    save(fig, "02_sales")
 
 
-def ranked_bars(name, title, subtitle, rows, column, footnote):
-    counts = sorted(Counter(r[column] for r in rows).items(), key=lambda item: (-item[1], item[0]))
-    bottom = 115 + len(counts) * 35
-    chart = Chart(title, subtitle, bottom + 108)
-    maximum = max(10, ((counts[0][1] * 100 // len(rows)) // 10 + 1) * 10)
-
-    def x(value):
-        return 330 + value / maximum * 460
-
-    chart.x_axis(x, range(0, maximum + 1, 10), 104, bottom, "Доля анкет, %")
-    for i, (label, count) in enumerate(counts):
-        y = 115 + i * 35
-        right = x(count * 100 / len(rows))
-        chart.label(44, y + 17, label)
-        chart.rect(x(0), y, right - x(0), 23, BLUE if i == 0 else TEAL)
-        chart.label(right + 10, y + 17, f"{count} · {percent(count, len(rows))}", bold=True)
-    chart.save(name, footnote)
-
-
-def housing_chart(groups):
-    chart = Chart("Интерес и заявки по типу жилья",
-                  "Синтетический опрос · доля от всех анкет каждого типа жилья", 431)
-
-    def x(value):
-        return 224 + value * 5.7
-
-    chart.x_axis(x, range(0, 101, 20), 139, 324, "Доля анкет в группе, %")
-    for i, (label, color) in enumerate((("Интерес к установке", BLUE), ("Готовность к заявке", TEAL))):
-        chart.rect(224 + i * 250, 104, 16, 12, color)
-        chart.label(248 + i * 250, 115, label)
-    for i, (housing, group) in enumerate(groups):
-        top = 145 + i * 60
-        chart.label(44, top + 20, housing, bold=True)
-        chart.label(44, top + 41, f"n = {len(group)}", fill=MUTED, size=13)
-        for j, (count, color) in enumerate((
-            (sum(r["interested_in_installation"] in INTEREST[:2] for r in group), BLUE),
-            (sum(r["ready_to_leave_online_request"] == "Да" for r in group), TEAL),
-        )):
-            y = top + 23 * j
-            right = x(count * 100 / len(group))
-            chart.rect(x(0), y, right - x(0), 17, color)
-            chart.label(right + 8, y + 14, percent(count, len(group)), size=13, bold=True)
-    chart.save("06_housing", "Интерес включает ответы «Да» и «Скорее да». Группы различаются по размеру.")
+def interest_chart(survey):
+    counts = pd.crosstab(survey["interested_in_installation"], survey["ready_to_leave_online_request"])
+    counts = counts.reindex(index=INTEREST, columns=["Да", "Нет"], fill_value=0)
+    totals = counts.sum(axis=1)
+    shares = counts.div(totals.where(totals > 0), axis="index") * 100
+    fig, ax = chart("Интерес к установке и готовность оставить заявку",
+                    f"Учебный опрос · {len(survey)} анкет · проценты внутри каждой строки")
+    ax.imshow(shares, cmap="Blues", vmin=0, vmax=100, aspect="auto", interpolation="nearest")
+    ax.set_yticks(range(len(counts)), [f"{label} (n = {n})" for label, n in totals.items()])
+    ax.set_xticks([0, 1], ["Готовы оставить заявку", "Не готовы"])
+    ax.set_ylabel("Интерес к установке")
+    for i, j in np.ndindex(counts.shape):
+        share = shares.iat[i, j]
+        label = f"{counts.iat[i, j]} · {percent(share)}" if pd.notna(share) else "Нет анкет"
+        ax.text(j, i, label, ha="center", va="center", color="white" if share > 60 else "#162842")
+    save(fig, "03_interest_request")
 
 
-def budget_chart(groups):
-    chart = Chart("Бюджет на установку по типу жилья",
-                  "Синтетический опрос · только заинтересованные с положительным бюджетом", 396)
-    budgets = [(housing, sorted(int(r["budget_rub"]) / 1000 for r in group
-                                if r["interested_in_installation"] in INTEREST[:2]
-                                and int(r["budget_rub"]) > 0))
-               for housing, group in groups]
-    maximum = max(100, (int(max(max(values) for _, values in budgets)) // 100 + 1) * 100)
+def preference_chart(answers, title, group, name):
+    counts = answers.value_counts()
+    fig, ax = chart(title, f"Учебный опрос · {group} · n = {len(answers)}")
+    if not counts.empty:
+        shares = counts / len(answers) * 100
+        bars = ax.barh(counts.index, shares, color=TEAL)
+        bars[0].set_color(BLUE)
+        labels = [f"{n} · {percent(p)}" for n, p in zip(counts, shares)]
+        ax.bar_label(bars, labels=labels, padding=4)
+        ax.set_xlim(0, shares.max() * 1.3)
+        ax.invert_yaxis()
+    else:
+        ax.text(0.5, 0.5, "В этой группе нет анкет", transform=ax.transAxes, ha="center")
+    ax.set_xlabel("Доля анкет в группе, %")
+    ax.grid(axis="x", alpha=0.25)
+    save(fig, name)
 
-    def x(value):
-        return 220 + value / maximum * 645
 
-    chart.x_axis(x, range(0, maximum + 1, 100), 108, 300, "Бюджет, тыс. руб.")
-    for i, (housing, values) in enumerate(budgets):
-        low, mid, high = quantiles(values, n=4, method="inclusive") if len(values) > 1 else values * 3
-        spread = 1.5 * (high - low)
-        inside = [value for value in values if low - spread <= value <= high + spread]
-        left, right = x(min(inside)), x(max(inside))
-        y = 132 + i * 63
-        chart.label(44, y + 4, housing, bold=True)
-        chart.label(44, y + 23, f"n = {len(values)}", fill=MUTED, size=13)
-        chart.line(left, y, right, y, MUTED, 2)
-        for endpoint in (left, right):
-            chart.line(endpoint, y - 7, endpoint, y + 7, MUTED, 2)
-        chart.rect(x(low), y - 11, max(1, x(high) - x(low)), 22, "#a9c6f0")
-        chart.line(x(mid), y - 12, x(mid), y + 12, BLUE, 3)
-        chart.label(x(mid), y + 29, number(median(values)), anchor="middle", bold=True, size=13)
-        for value in sorted(set(values) - set(inside)):
-            chart.dot(x(value), y, MUTED, hollow=True, radius=3)
-    chart.save("07_budget", "Коробка · средние 50%; черта и число · медиана; усы · до 1,5 межквартильного размаха.")
+def housing_chart(survey):
+    groups = survey.groupby("housing_type")
+    sizes = groups.size().sort_values(ascending=False)
+    shares = groups[["interested", "ready"]].mean().loc[sizes.index] * 100
+    y = np.arange(len(sizes))
+    fig, ax = chart("Интерес и готовность к заявке по типу жилья",
+                    "Учебный опрос · доли внутри каждого типа жилья", 4.1)
+    for column, offset, color, label in [
+        ("interested", -0.18, BLUE, "Интерес к установке"),
+        ("ready", 0.18, TEAL, "Готовность к заявке"),
+    ]:
+        bars = ax.barh(y + offset, shares[column], height=0.32, color=color, label=label)
+        ax.bar_label(bars, labels=[percent(p) for p in shares[column]], padding=4)
+    ax.set_yticks(y, [f"{name} (n = {n})" for name, n in sizes.items()])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 110)
+    ax.set_xlabel("Доля анкет, %")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, frameon=False)
+    ax.grid(axis="x", alpha=0.25)
+    save(fig, "06_housing")
+
+
+def budget_chart(interested):
+    budgets = interested.loc[interested["budget_rub"] > 0]
+    stats = []
+    for housing, group in budgets.groupby("housing_type", sort=False):
+        values = group["budget_rub"].to_numpy() / 1000
+        q1, q3 = np.percentile(values, [25, 75])
+        median = np.median(values)
+        span = 1.5 * (q3 - q1)
+        within = (values >= q1 - span) & (values <= q3 + span)
+        stats.append({
+            "label": f"{housing}\n(n = {len(values)})", "med": median, "q1": q1, "q3": q3,
+            "whislo": min(q1, values[within].min()), "whishi": max(q3, values[within].max()),
+            "fliers": values[~within],
+        })
+    fig, ax = chart("Бюджет на установку по типу жилья",
+                    "Заинтересованные с положительным бюджетом · линия внутри коробки показывает медиану", 4.4)
+    if stats:
+        ax.bxp(stats, showfliers=True, patch_artist=True, widths=0.45,
+               boxprops={"facecolor": "#c9e6e1"}, medianprops={"color": BLUE, "linewidth": 2})
+        for pos, item in enumerate(stats, start=1):
+            ax.annotate(number(item["med"]), (pos + 0.24, item["med"]),
+                        xytext=(3, 0), textcoords="offset points", va="center", color=BLUE)
+    else:
+        ax.text(0.5, 0.5, "В этой группе нет анкет", transform=ax.transAxes, ha="center")
+    ax.set_ylabel("Бюджет, тыс. руб.")
+    ax.grid(axis="y", alpha=0.25)
+    save(fig, "07_budget")
 
 
 def main():
-    market = read_csv("smart_home_market_russia.csv")
-    survey = read_csv("potential_clients_survey_synthetic.csv")
-    ids = {row["respondent_id"] for row in survey}
-    if len(ids) != len(survey):
+    market = read_table("smart_home_market_russia.csv")
+    survey = read_table("potential_clients_survey_synthetic.csv")
+    if survey["respondent_id"].duplicated().any():
         raise ValueError("В опросе есть повторяющиеся идентификаторы")
-    if any(row["interested_in_installation"] not in INTEREST or
-           row["ready_to_leave_online_request"] not in ("Да", "Нет") for row in survey):
+    if not (survey["interested_in_installation"].isin(INTEREST).all()
+            and survey["ready_to_leave_online_request"].isin(["Да", "Нет"]).all()):
         raise ValueError("Неизвестный вариант ответа об интересе или заявке")
-    group_counts = Counter(row["housing_type"] for row in survey)
-    groups = [(housing, [row for row in survey if row["housing_type"] == housing])
-              for housing, _ in group_counts.most_common()]
-    interested = [row for row in survey if row["interested_in_installation"] in INTEREST[:2]]
-    leads = [row for row in interested if row["ready_to_leave_online_request"] == "Да"]
+
+    survey["interested"] = survey["interested_in_installation"].isin(["Да", "Скорее да"])
+    survey["ready"] = survey["ready_to_leave_online_request"].eq("Да")
+    interested = survey.loc[survey["interested"]]
+    leads = interested.loc[interested["ready"]]
 
     CHARTS.mkdir(exist_ok=True)
-    adoption_chart(market)
-    sales_chart(market)
-    heatmap(survey)
-    ranked_bars("04_functions", "Приоритетные функции умного дома",
-                f"Синтетический опрос · заинтересованные в установке · n = {len(interested)}",
-                interested, "priority_function", "В каждой анкете указана одна приоритетная функция.")
-    ranked_bars("05_contact", "Предпочтительный способ связи",
-                f"Синтетический опрос · заинтересованные и готовые к онлайн-заявке · n = {len(leads)}",
-                leads, "preferred_contact", "Доля рассчитана среди анкет, где одновременно указаны интерес и готовность к заявке.")
-    housing_chart(groups)
-    budget_chart(groups)
-    print(f"Построено 7 графиков. Рыночные показатели: {len(market)}; анкеты: {len(survey)}.")
+    market_charts(market)
+    interest_chart(survey)
+    preference_chart(interested["priority_function"], "Приоритетные функции умного дома",
+                     "заинтересованы в установке", "04_functions")
+    preference_chart(leads["preferred_contact"], "Предпочтительный способ связи",
+                     "заинтересованы и готовы оставить заявку", "05_contact")
+    housing_chart(survey)
+    budget_chart(interested)
+    print(f"Построено 7 графиков. Рыночных показателей: {len(market)}. Анкет: {len(survey)}.")
 
 
 if __name__ == "__main__":
