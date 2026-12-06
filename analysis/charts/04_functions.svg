@@ -1,42 +1,331 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="468" viewBox="0 0 920 468" role="img">
-<title>Приоритетные функции умного дома</title><desc>Синтетический опрос · заинтересованные в установке · n = 257</desc>
-<g font-family="DejaVu Sans, Arial, sans-serif">
-<rect x="0" y="0" width="920" height="468" fill="#ffffff"/>
-<rect x="28" y="29" width="5" height="25" fill="#245dcc"/>
-<text x="44" y="49" fill="#162842" font-size="26" text-anchor="start" font-weight="700">Приоритетные функции умного дома</text>
-<text x="44" y="76" fill="#475b73" font-size="15" text-anchor="start" font-weight="400">Синтетический опрос · заинтересованные в установке · n = 257</text>
-<line x1="330" y1="104" x2="330" y2="360" stroke="#dce5ef" stroke-width="1"/>
-<text x="330" y="382" fill="#475b73" font-size="13" text-anchor="middle" font-weight="400">0</text>
-<line x1="483.333" y1="104" x2="483.333" y2="360" stroke="#dce5ef" stroke-width="1"/>
-<text x="483.333" y="382" fill="#475b73" font-size="13" text-anchor="middle" font-weight="400">10</text>
-<line x1="636.667" y1="104" x2="636.667" y2="360" stroke="#dce5ef" stroke-width="1"/>
-<text x="636.667" y="382" fill="#475b73" font-size="13" text-anchor="middle" font-weight="400">20</text>
-<line x1="790" y1="104" x2="790" y2="360" stroke="#dce5ef" stroke-width="1"/>
-<text x="790" y="382" fill="#475b73" font-size="13" text-anchor="middle" font-weight="400">30</text>
-<line x1="330" y1="360" x2="790" y2="360" stroke="#475b73" stroke-width="1"/>
-<text x="790" y="403" fill="#475b73" font-size="13" text-anchor="end" font-weight="400">Доля анкет, %</text>
-<text x="44" y="132" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Управление освещением</text>
-<rect x="330" y="115" width="363.943" height="23" fill="#245dcc"/>
-<text x="703.943" y="132" fill="#162842" font-size="15" text-anchor="start" font-weight="700">61 · 23,7%</text>
-<text x="44" y="167" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Безопасность и сигнализация</text>
-<rect x="330" y="150" width="280.415" height="23" fill="#087d75"/>
-<text x="620.415" y="167" fill="#162842" font-size="15" text-anchor="start" font-weight="700">47 · 18,3%</text>
-<text x="44" y="202" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Климат-контроль и отопление</text>
-<rect x="330" y="185" width="274.449" height="23" fill="#087d75"/>
-<text x="614.449" y="202" fill="#162842" font-size="15" text-anchor="start" font-weight="700">46 · 17,9%</text>
-<text x="44" y="237" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Защита от протечек</text>
-<rect x="330" y="220" width="256.55" height="23" fill="#087d75"/>
-<text x="596.55" y="237" fill="#162842" font-size="15" text-anchor="start" font-weight="700">43 · 16,7%</text>
-<text x="44" y="272" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Энергосбережение</text>
-<rect x="330" y="255" width="131.258" height="23" fill="#087d75"/>
-<text x="471.258" y="272" fill="#162842" font-size="15" text-anchor="start" font-weight="700">22 · 8,6%</text>
-<text x="44" y="307" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Видеонаблюдение</text>
-<rect x="330" y="290" width="125.292" height="23" fill="#087d75"/>
-<text x="465.292" y="307" fill="#162842" font-size="15" text-anchor="start" font-weight="700">21 · 8,2%</text>
-<text x="44" y="342" fill="#162842" font-size="15" text-anchor="start" font-weight="400">Голосовое управление</text>
-<rect x="330" y="325" width="101.427" height="23" fill="#087d75"/>
-<text x="441.427" y="342" fill="#162842" font-size="15" text-anchor="start" font-weight="700">17 · 6,6%</text>
-<line x1="28" y1="425" x2="892" y2="425" stroke="#dce5ef" stroke-width="1"/>
-<text x="30" y="448" fill="#475b73" font-size="13" text-anchor="start" font-weight="400">В каждой анкете указана одна приоритетная функция.</text>
-</g>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="273.6pt" viewBox="0 0 648 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 273.6 
+L 648 273.6 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 187.715553 237.59976 
+L 644.99976 237.59976 
+L 644.99976 46.547673 
+L 187.715553 46.547673 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 187.715553 237.59976 
+L 187.715553 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m21caddcf8a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m21caddcf8a" x="187.715553" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="187.715553" y="252.957182" transform="rotate(-0 187.715553 252.957182)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 261.8152 237.59976 
+L 261.8152 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="261.8152" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="261.8152" y="252.957182" transform="rotate(-0 261.8152 252.957182)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 335.914848 237.59976 
+L 335.914848 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="335.914848" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="335.914848" y="252.957182" transform="rotate(-0 335.914848 252.957182)">10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 410.014496 237.59976 
+L 410.014496 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="410.014496" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="410.014496" y="252.957182" transform="rotate(-0 410.014496 252.957182)">15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 484.114143 237.59976 
+L 484.114143 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="484.114143" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="484.114143" y="252.957182" transform="rotate(-0 484.114143 252.957182)">20</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 558.213791 237.59976 
+L 558.213791 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="558.213791" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="558.213791" y="252.957182" transform="rotate(-0 558.213791 252.957182)">25</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 632.313439 237.59976 
+L 632.313439 46.547673 
+" clip-path="url(#pf3a91cf8c9)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="632.313439" y="237.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="632.313439" y="252.957182" transform="rotate(-0 632.313439 252.957182)">30</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="416.357656" y="267.957182" transform="rotate(-0 416.357656 267.957182)">Доля анкет в группе, %</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15">
+      <defs>
+       <path id="m84d9a77f65" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="65.448548" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="69.627259" transform="rotate(-0 180.715553 69.627259)">Управление освещением</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="90.990271" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="95.168982" transform="rotate(-0 180.715553 95.168982)">Безопасность и сигнализация</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="116.531994" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="120.710705" transform="rotate(-0 180.715553 120.710705)">Климат-контроль и отопление</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="142.073717" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="146.252428" transform="rotate(-0 180.715553 146.252428)">Защита от протечек</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="167.615439" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="171.888252" transform="rotate(-0 180.715553 171.888252)">Энергосбережение</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="193.157162" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="197.429975" transform="rotate(-0 180.715553 197.429975)">Видеонаблюдение</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="187.715553" y="218.698885" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="180.715553" y="222.877596" transform="rotate(-0 180.715553 222.877596)">Голосовое управление</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 187.715553 55.231859 
+L 539.472635 55.231859 
+L 539.472635 75.665237 
+L 187.715553 75.665237 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #24569a; stroke: #24569a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 187.715553 80.773582 
+L 458.741501 80.773582 
+L 458.741501 101.20696 
+L 187.715553 101.20696 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #18786e"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 187.715553 106.315305 
+L 452.974992 106.315305 
+L 452.974992 126.748683 
+L 187.715553 126.748683 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #18786e"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 187.715553 131.857027 
+L 435.675463 131.857027 
+L 435.675463 152.290406 
+L 187.715553 152.290406 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #18786e"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 187.715553 157.39875 
+L 314.578763 157.39875 
+L 314.578763 177.832129 
+L 187.715553 177.832129 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #18786e"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 187.715553 182.940473 
+L 308.812253 182.940473 
+L 308.812253 203.373851 
+L 187.715553 203.373851 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #18786e"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 187.715553 208.482196 
+L 285.746215 208.482196 
+L 285.746215 228.915574 
+L 187.715553 228.915574 
+z
+" clip-path="url(#pf3a91cf8c9)" style="fill: #18786e"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 187.715553 237.59976 
+L 187.715553 46.547673 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 187.715553 237.59976 
+L 644.99976 237.59976 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="543.472635" y="68.30597" transform="rotate(-0 543.472635 68.30597)">61 · 23,7%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="462.741501" y="93.847693" transform="rotate(-0 462.741501 93.847693)">47 · 18,3%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="456.974992" y="119.389416" transform="rotate(-0 456.974992 119.389416)">46 · 17,9%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="439.675463" y="144.931138" transform="rotate(-0 439.675463 144.931138)">43 · 16,7%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="318.578763" y="170.472861" transform="rotate(-0 318.578763 170.472861)">22 · 8,6%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="312.812253" y="196.014584" transform="rotate(-0 312.812253 196.014584)">21 · 8,2%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="289.746215" y="221.556307" transform="rotate(-0 289.746215 221.556307)">17 · 6,6%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #475b73" x="416.357656" y="34.547673" transform="rotate(-0 416.357656 34.547673)">Учебный опрос · заинтересованы в установке · n = 257</text>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="324" y="15.917584" transform="rotate(-0 324 15.917584)">Приоритетные функции умного дома</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf3a91cf8c9">
+   <rect x="187.715553" y="46.547673" width="457.284207" height="191.052087"/>
+  </clipPath>
+ </defs>
 </svg>

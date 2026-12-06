@@ -1,38 +1,167 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img">
-<title>Интерес к установке и готовность оставить заявку</title><desc>Синтетический опрос · n = 400 · число анкет и доля внутри строки</desc>
-<g font-family="DejaVu Sans, Arial, sans-serif">
-<rect x="0" y="0" width="920" height="470" fill="#ffffff"/>
-<rect x="28" y="29" width="5" height="25" fill="#245dcc"/>
-<text x="44" y="49" fill="#162842" font-size="26" text-anchor="start" font-weight="700">Интерес к установке и готовность оставить заявку</text>
-<text x="44" y="76" fill="#475b73" font-size="15" text-anchor="start" font-weight="400">Синтетический опрос · n = 400 · число анкет и доля внутри строки</text>
-<text x="425" y="140" fill="#162842" font-size="15" text-anchor="middle" font-weight="700">Готовность к заявке · да</text>
-<text x="708" y="140" fill="#162842" font-size="15" text-anchor="middle" font-weight="700">Готовность к заявке · нет</text>
-<text x="44" y="140" fill="#162842" font-size="15" text-anchor="start" font-weight="700">Интерес к установке</text>
-<text x="44" y="183" fill="#162842" font-size="15" text-anchor="start" font-weight="700">Да</text>
-<text x="44" y="202" fill="#475b73" font-size="13" text-anchor="start" font-weight="400">n = 143</text>
-<rect x="293" y="158" width="264" height="51" fill="#1d4d9e"/>
-<text x="425" y="190" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="700">119 · 83,2%</text>
-<rect x="576" y="158" width="264" height="51" fill="#dce8f9"/>
-<text x="708" y="190" fill="#162842" font-size="15" text-anchor="middle" font-weight="700">24 · 16,8%</text>
-<text x="44" y="243" fill="#162842" font-size="15" text-anchor="start" font-weight="700">Скорее да</text>
-<text x="44" y="262" fill="#475b73" font-size="13" text-anchor="start" font-weight="400">n = 114</text>
-<rect x="293" y="218" width="264" height="51" fill="#1d4d9e"/>
-<text x="425" y="250" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="700">97 · 85,1%</text>
-<rect x="576" y="218" width="264" height="51" fill="#dce8f9"/>
-<text x="708" y="250" fill="#162842" font-size="15" text-anchor="middle" font-weight="700">17 · 14,9%</text>
-<text x="44" y="303" fill="#162842" font-size="15" text-anchor="start" font-weight="700">Скорее нет</text>
-<text x="44" y="322" fill="#475b73" font-size="13" text-anchor="start" font-weight="400">n = 66</text>
-<rect x="293" y="278" width="264" height="51" fill="#dce8f9"/>
-<text x="425" y="310" fill="#162842" font-size="15" text-anchor="middle" font-weight="700">10 · 15,2%</text>
-<rect x="576" y="278" width="264" height="51" fill="#1d4d9e"/>
-<text x="708" y="310" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="700">56 · 84,8%</text>
-<text x="44" y="363" fill="#162842" font-size="15" text-anchor="start" font-weight="700">Нет</text>
-<text x="44" y="382" fill="#475b73" font-size="13" text-anchor="start" font-weight="400">n = 77</text>
-<rect x="293" y="338" width="264" height="51" fill="#dce8f9"/>
-<text x="425" y="370" fill="#162842" font-size="15" text-anchor="middle" font-weight="700">16 · 20,8%</text>
-<rect x="576" y="338" width="264" height="51" fill="#1d4d9e"/>
-<text x="708" y="370" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="700">61 · 79,2%</text>
-<line x1="28" y1="427" x2="892" y2="427" stroke="#dce5ef" stroke-width="1"/>
-<text x="30" y="450" fill="#475b73" font-size="13" text-anchor="start" font-weight="400">Чем темнее ячейка, тем выше доля ответа в данной группе интереса.</text>
-</g>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="273.6pt" viewBox="0 0 648 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 273.6 
+L 648 273.6 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 140.675553 252.59976 
+L 644.99976 252.59976 
+L 644.99976 46.546345 
+L 140.675553 46.546345 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pbefe63569f)">
+    <image xlink:href="data:image/png;base64,
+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" id="image977e028ffb" transform="scale(1 -1) translate(0 -205.92)" x="140.4" y="-46.8" width="504.72" height="205.92"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m21caddcf8a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m21caddcf8a" x="266.756604" y="252.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="266.756604" y="267.957182" transform="rotate(-0 266.756604 267.957182)">Готовы оставить заявку</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m21caddcf8a" x="518.918708" y="252.59976" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="518.918708" y="267.957182" transform="rotate(-0 518.918708 267.957182)">Не готовы</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <defs>
+       <path id="m84d9a77f65" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m84d9a77f65" x="140.675553" y="72.303022" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="133.675553" y="76.481733" transform="rotate(-0 133.675553 76.481733)">Да (n = 143)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="140.675553" y="123.816376" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="133.675553" y="127.995087" transform="rotate(-0 133.675553 127.995087)">Скорее да (n = 114)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="140.675553" y="175.329729" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="133.675553" y="179.50844" transform="rotate(-0 133.675553 179.50844)">Скорее нет (n = 66)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m84d9a77f65" x="140.675553" y="226.843083" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="133.675553" y="231.021794" transform="rotate(-0 133.675553 231.021794)">Нет (n = 77)</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="11.357662" y="149.573052" transform="rotate(-90 11.357662 149.573052)">Интерес к установке</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 140.675553 252.59976 
+L 140.675553 46.546345 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 140.675553 252.59976 
+L 644.99976 252.59976 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="266.756604" y="75.160444" transform="rotate(-0 266.756604 75.160444)">119 · 83,2%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #162842" x="518.918708" y="75.160444" transform="rotate(-0 518.918708 75.160444)">24 · 16,8%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="266.756604" y="126.673797" transform="rotate(-0 266.756604 126.673797)">97 · 85,1%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #162842" x="518.918708" y="126.673797" transform="rotate(-0 518.918708 126.673797)">17 · 14,9%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #162842" x="266.756604" y="178.187151" transform="rotate(-0 266.756604 178.187151)">10 · 15,2%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="518.918708" y="178.187151" transform="rotate(-0 518.918708 178.187151)">56 · 84,8%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #162842" x="266.756604" y="229.700505" transform="rotate(-0 266.756604 229.700505)">16 · 20,8%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="518.918708" y="229.700505" transform="rotate(-0 518.918708 229.700505)">61 · 79,2%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #475b73" x="392.837656" y="34.546345" transform="rotate(-0 392.837656 34.546345)">Учебный опрос · 400 анкет · проценты внутри каждой строки</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="324" y="15.916256" transform="rotate(-0 324 15.916256)">Интерес к установке и готовность оставить заявку</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbefe63569f">
+   <rect x="140.675553" y="46.546345" width="504.324208" height="206.053415"/>
+  </clipPath>
+ </defs>
 </svg>
