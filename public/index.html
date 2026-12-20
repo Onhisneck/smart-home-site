@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartVision — умный дом под ключ в Иркутске</title>
+    <meta
+      name="description"
+      content="Проектирование, монтаж и обслуживание систем умного дома для квартир, частных домов и офисов в Иркутске и области."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <!-- Общие иконки для кнопок и карточек. -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="light" viewBox="0 0 24 24">
+        <path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9H9Zm1 4h4m-2-4v-7m-2-2 2 2 2-2" />
+      </symbol>
+      <symbol id="thermo" viewBox="0 0 24 24">
+        <path d="M8 14V5a3 3 0 1 1 6 0v9a5 5 0 1 1-6 0Zm3-5v9m7-13h2m-2 4h2" />
+        <circle cx="11" cy="18" r="1" />
+      </symbol>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="M12 2c3 2 6 3 9 3 0 10-2 13-9 17C5 18 3 15 3 5c3 0 6-1 9-3Zm-4 9 3 3 5-5" />
+      </symbol>
+      <symbol id="drop" viewBox="0 0 24 24">
+        <path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8.5 15q0 2 2 3" />
+      </symbol>
+      <symbol id="video" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="14" height="14" rx="3" />
+        <path d="m16 10 6-4v12l-6-4Z" />
+      </symbol>
+      <symbol id="mic" viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="13" rx="3" />
+        <path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 7v4m-3 0h6" />
+      </symbol>
+    </svg>
+    <!-- Первый экран и навигация. -->
+    <div class="hero" id="home">
+      <header class="wrap">
+        <a class="brand" href="#home">
+          <img src="mark.svg" width="38" height="38" alt="" />
+          SmartVision
+        </a>
+        <nav id="nav" aria-label="Основное меню">
+          <a href="#services">Услуги</a>
+          <a href="#prices">Стоимость</a>
+          <a href="#steps">Как мы работаем</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a href="#request" class="btn outline">
+          Оставить заявку
+          <svg class="diagonal"><use href="#arrow" /></svg>
+        </a>
+        <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+      <div class="intro wrap">
+        <div class="location">
+          <svg><use href="#pin" /></svg>
+          Иркутск и область
+        </div>
+        <h1>
+          Умный дом
+          <br />
+          <span>под ключ</span>
+        </h1>
+        <p>Проектируем и устанавливаем системы умного дома для квартир, домов и офисов.</p>
+        <a href="#request" class="btn primary">
+          Рассчитать стоимость
+          <svg><use href="#arrow" /></svg>
+        </a>
+      </div>
+      <div class="points" aria-label="Системы на примере дома">
+        <a class="hot lamp" href="#lighting">
+          <svg><use href="#light" /></svg>
+          Освещение
+        </a>
+        <a class="hot climate" href="#temperature">
+          <svg><use href="#thermo" /></svg>
+          Климат
+        </a>
+        <a class="hot protection" href="#security">
+          <svg><use href="#shield" /></svg>
+          Безопасность
+        </a>
+      </div>
+      <div class="wrap scroll">
+        <a href="#services">
+          <svg><use href="#arrow" /></svg>
+          Листайте вниз
+        </a>
+      </div>
+    </div>
+    <main>
+      <!-- Услуги и температура в Иркутске. -->
+      <section class="wrap block" id="services">
+        <div class="kicker">Услуги</div>
+        <div class="split">
+          <h2>
+            Что можно
+            <br />
+            автоматизировать
+          </h2>
+          <p>
+            В SmartVision мы подбираем оборудование, прокладываем кабели и настраиваем
+            управление с телефона. После установки обучаем вас и обслуживаем систему.
+          </p>
+        </div>
+        <div class="grid">
+          <article id="lighting">
+            <svg><use href="#light" /></svg>
+            <h3>Освещение</h3>
+            <p>
+              Свет в коридоре включается при движении, а ночью загорается только мягкая
+              подсветка.
+            </p>
+          </article>
+          <article id="temperature">
+            <svg><use href="#thermo" /></svg>
+            <h3>Климат</h3>
+            <p>Термостат поддерживает тепло, даже когда на улице холодает.</p>
+            <div class="climate-data" aria-live="polite">
+              <div>
+                Иркутск
+                <strong id="outdoor">—</strong>
+              </div>
+              <div>
+                Дома · пример
+                <strong>+22 °C</strong>
+              </div>
+            </div>
+            <small class="weather-source">
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+              <span id="weather-time">Загрузка…</span>
+            </small>
+          </article>
+          <article id="security">
+            <svg><use href="#shield" /></svg>
+            <h3>Безопасность</h3>
+            <p>
+              Датчики на дверях и окнах сообщают на телефон, если их открыли в ваше отсутствие.
+            </p>
+          </article>
+          <article>
+            <svg><use href="#drop" /></svg>
+            <h3>Защита от протечек</h3>
+            <p>
+              Если под стиральной машиной появится вода, система перекроет подачу и отправит
+              уведомление.
+            </p>
+          </article>
+          <article>
+            <svg><use href="#video" /></svg>
+            <h3>Видеонаблюдение</h3>
+            <p>
+              Посмотрите с телефона, кто у ворот, или найдите нужный момент в архиве записей.
+            </p>
+          </article>
+          <article>
+            <svg><use href="#mic" /></svg>
+            <h3>Голосовое управление</h3>
+            <p>
+              Скажите «Спокойной ночи», чтобы выключить свет, закрыть шторы и включить ночной
+              режим.
+            </p>
+          </article>
+        </div>
+      </section>
+      <!-- Выбранный пакет добавляется в комментарий к заявке. -->
+      <section class="wrap block" id="prices">
+        <div class="kicker">Стоимость</div>
+        <h2>Пакеты услуг</h2>
+        <div class="grid">
+          <article>
+            <h3>Базовый</h3>
+            <strong>от 49 000 ₽</strong>
+            <p>Освещение, умные розетки и управление с телефона или голосом.</p>
+            <a class="btn outline" href="#request">
+              Выбрать пакет
+              <svg><use href="#arrow" /></svg>
+            </a>
+          </article>
+          <article>
+            <h3>Комфорт</h3>
+            <strong>от 119 000 ₽</strong>
+            <p>
+              Базовый пакет, управление отоплением, защита от протечек и сценарии по
+              расписанию.
+            </p>
+            <a class="btn outline" href="#request">
+              Выбрать пакет
+              <svg><use href="#arrow" /></svg>
+            </a>
+          </article>
+          <article>
+            <h3>Премиум</h3>
+            <strong>от 249 000 ₽</strong>
+            <p>Пакет «Комфорт», видеонаблюдение, охранные датчики и автоматические шторы.</p>
+            <a class="btn outline" href="#request">
+              Выбрать пакет
+              <svg><use href="#arrow" /></svg>
+            </a>
+          </article>
+        </div>
+        <p class="note">
+          Цены ориентировочные. Для расчёта сметы учитываем площадь, количество устройств и
+          этап ремонта.
+        </p>
+      </section>
+      <section class="wrap block" id="steps">
+        <div class="kicker">Этапы проекта</div>
+        <h2>Как мы работаем</h2>
+        <ol class="steps">
+          <li>
+            <h3>Заявка</h3>
+            <p>Уточняем задачи, бюджет и удобное время для осмотра объекта.</p>
+          </li>
+          <li>
+            <h3>Проектирование</h3>
+            <p>Готовим схему подключения, согласуем оборудование и смету.</p>
+          </li>
+          <li>
+            <h3>Монтаж</h3>
+            <p>Прокладываем кабели, устанавливаем датчики и контроллеры.</p>
+          </li>
+          <li>
+            <h3>Настройка и сдача</h3>
+            <p>Проверяем сценарии вместе с вами и показываем, как ими управлять.</p>
+          </li>
+        </ol>
+      </section>
+      <!-- Контакты и форма заявки. -->
+      <section class="wrap block split" id="request">
+        <div>
+          <div class="kicker">Заявка на расчёт</div>
+          <h2>
+            Обсудим ваш
+            <br />
+            проект?
+          </h2>
+          <p>Оставьте номер телефона. Мы перезвоним, уточним детали и рассчитаем стоимость.</p>
+          <div id="contacts">
+            <h3>Контакты</h3>
+            <a class="contact" id="contact-phone" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M22 17v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7L10 8l-2.5 2.5a15 15 0 0 0 6 6L16 14l4.3 1A2 2 0 0 1 22 17Z"
+                />
+              </svg>
+              <span></span>
+            </a>
+            <a
+              class="contact"
+              id="contact-channel"
+              href="https://t.me/SmartVisionHome"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  stroke="none"
+                  d="M21.9 3.2c-.35-.24-.96-.15-1.6.1L2.7 10.1c-1.48.59-1.5 1.37-.3 1.75l4.52 1.41 10.43-6.57c.52-.31.98-.14.61.21L9.5 14.54l-.33 4.64c.48 0 .69-.22.97-.48l2.26-2.19 4.72 3.49c.87.48 1.49.23 1.72-.8l3.28-14.33c.17-.78.08-1.36-.22-1.67Z"
+                />
+              </svg>
+              <span>
+                Telegram-канал
+                <b>@SmartVisionHome</b>
+              </span>
+              <svg class="diagonal" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+            <div class="contact" id="address">
+              <svg aria-hidden="true"><use href="#pin" /></svg>
+              Иркутск и Иркутская область
+            </div>
+          </div>
+        </div>
+        <form class="row g-3" id="form" method="post" action="/api/requests">
+          <label class="col-sm-6">
+            Имя
+            <input
+              class="form-control"
+              name="name"
+              autocomplete="given-name"
+              required
+              minlength="2"
+              maxlength="70"
+              placeholder="Ваше имя"
+            />
+          </label>
+          <label class="col-sm-6">
+            Телефон
+            <input
+              class="form-control"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              required
+              maxlength="30"
+              placeholder="+7 (___) ___-__-__"
+            />
+          </label>
+          <label>
+            Тип объекта
+            <select class="form-select" name="property_type" required>
+              <option value="">Выберите тип объекта</option>
+              <option>Квартира</option>
+              <option>Дом</option>
+              <option>Офис</option>
+            </select>
+          </label>
+          <label>
+            Комментарий
+            <small>по желанию</small>
+            <textarea
+              name="comment"
+              class="form-control"
+              rows="3"
+              maxlength="800"
+              placeholder="Что хотите автоматизировать?"
+            ></textarea>
+          </label>
+          <div class="consent">
+            <input
+              class="form-check-input"
+              id="consent"
+              type="checkbox"
+              name="consent"
+              required
+            />
+            <div>
+              <label for="consent">Согласен на</label>
+              <button type="button" class="link" id="show-policy">
+                обработку персональных данных
+              </button>
+            </div>
+          </div>
+          <div>
+            <button class="btn primary" type="submit">
+              Отправить заявку
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <div role="status" id="result">Для отправки заявки включите JavaScript.</div>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#home" class="brand">
+        <img src="mark.svg" width="32" height="32" alt="" />
+        SmartVision
+      </a>
+      <a href="#home">Наверх ↑</a>
+    </footer>
+    <dialog id="policy">
+      <h3>Обработка данных</h3>
+      <p>
+        Я разрешаю SmartVision сохранить и использовать моё имя, телефон, тип объекта и
+        комментарий, чтобы связаться со мной и рассчитать стоимость работ. При подключении
+        Telegram заявка передаётся менеджеру через бота.
+      </p>
+      <p>Это локальная демонстрация. Для проверки используйте тестовые данные.</p>
+      <form method="dialog"><button class="btn outline">Закрыть</button></form>
+    </dialog>
+  </body>
+</html>
